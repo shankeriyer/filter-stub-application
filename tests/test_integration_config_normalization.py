@@ -218,7 +218,7 @@ class TestIntegrationConfigNormalization(unittest.TestCase):
         config = FilterStubApplication.normalize_config({})
         self.assertFalse(config.debug)
         self.assertTrue(config.forward_upstream_data)
-        self.assertEqual(config.output_mode, FilterStubApplicationOutputMode.ECHO)
+        self.assertEqual(config.output_mode, FilterStubApplicationOutputMode.RANDOM)
 
         # Test with None values
         config_data = {
