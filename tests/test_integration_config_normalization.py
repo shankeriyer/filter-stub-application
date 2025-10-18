@@ -99,7 +99,7 @@ class TestIntegrationConfigNormalization(unittest.TestCase):
         # Check default values
         self.assertFalse(config.debug)
         self.assertTrue(config.forward_upstream_data)
-        self.assertEqual(config.output_json_path, "./output/output.json")
+        self.assertEqual(config.output_json_path, "./output/events.json")
         self.assertEqual(config.input_json_template_file_path, "./input/events_template.json")
 
     def test_output_mode_validation(self):
