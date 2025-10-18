@@ -103,7 +103,7 @@ def main():
                 VideoIn,
                 dict(
                     id="video_in",
-                    sources=f"file://{str(os.getenv('VIDEO_INPUT', '../data/sample-video.mp4'))}!resize=960x540lin!loop",
+                    sources=f"file://{str(os.getenv('VIDEO_INPUT', './data/sample-video.mp4'))}!resize=960x540lin!loop",
                     outputs="tcp://*:6000",
                 )
             ),
