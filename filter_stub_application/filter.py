@@ -182,7 +182,6 @@ class FilterStubApplication(Filter):
         
         # Forward non-image frames if upstream forwarding is enabled
         for topic, frame in frames.items():
-            logger.info(f"{topic}")
             if frame is None or not frame.has_image:
                 if self.forward_upstream_data:
                     output_frames[topic] = frame
