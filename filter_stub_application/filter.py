@@ -2,12 +2,13 @@ import json
 import logging
 from enum import Enum
 import os
-
+import warnings
+from hypothesis.errors import NonInteractiveExampleWarning
 from hypothesis_jsonschema import from_schema
 from openfilter.filter_runtime.filter import FilterConfig, Filter, Frame
 
 __all__ = ["FilterStubApplicationConfig", "FilterStubApplication"]
-
+warnings.filterwarnings("ignore", category=NonInteractiveExampleWarning)
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
@@ -181,10 +182,14 @@ class FilterStubApplication(Filter):
         
         # Forward non-image frames if upstream forwarding is enabled
         for topic, frame in frames.items():
+            logger.info(f"{topic}")
             if frame is None or not frame.has_image:
                 if self.forward_upstream_data:
                     output_frames[topic] = frame
                 continue
+            if frame:
+                if not self.forward_upstream_data:
+                    frame.data['meta'] = {}
 
         # we do not process the frames, only output events
         if self.output_mode == FilterStubApplicationOutputMode.ECHO:
@@ -216,7 +221,7 @@ class FilterStubApplication(Filter):
             except Exception as e:
                 logger.error(f"Error generating random event: {e}")
         
-        return output_frames
+        return frames
 
 
 if __name__ == "__main__":
